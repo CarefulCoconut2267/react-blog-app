@@ -65,7 +65,7 @@ export default function IndividualBlogPost() {
     return (
       <main className="mx-auto my-8 w-full max-w-3xl px-4">
         <p role="alert">{error}</p>
-        <Link to="/" className="font-semibold text-blue-700 hover:underline">
+        <Link to="/blog" className="font-semibold text-blue-700 hover:underline">
           Back to all posts
         </Link>
       </main>
@@ -76,7 +76,7 @@ export default function IndividualBlogPost() {
     return (
       <main className="mx-auto my-8 w-full max-w-3xl px-4">
         <p>Post not found.</p>
-        <Link to="/" className="font-semibold text-blue-700 hover:underline">
+        <Link to="/blog" className="font-semibold text-blue-700 hover:underline">
           Back to all posts
         </Link>
       </main>

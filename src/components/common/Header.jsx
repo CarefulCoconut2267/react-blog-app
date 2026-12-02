@@ -6,7 +6,7 @@ export default function Header() {
     <header className="bg-gradient-to-r from-[#336ff7] to-[#4729ec] p-4 text-white">
       <div className="flex flex-col gap-4">
         <Link to="/" className="text-2xl font-bold">
-          My Blog
+          Bloggit
         </Link>
         <Navbar />
       </div>

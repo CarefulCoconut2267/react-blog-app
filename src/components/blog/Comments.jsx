@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import { Link, useLocation } from 'react-router'
+import { useAuth } from '../../auth/AuthContext.jsx'
 import CommentForm from './CommentForm.jsx'
 
 export default function Comments({ postId }) {
+    const { isAuthenticated } = useAuth()
+    const location = useLocation()
     const [result, setResult] = useState(null)
 
     useEffect(() => {
@@ -70,11 +74,24 @@ export default function Comments({ postId }) {
                 Comments
             </h2>
 
+            {!isAuthenticated && (
+                <p className="mb-4 text-gray-600">
+                    Want to join the conversation?{' '}
+                    <Link
+                        to="/login"
+                        state={{ from: location }}
+                        className="font-semibold text-blue-700 hover:underline"
+                    >
+                        Log in to leave a comment.
+                    </Link>
+                </p>
+            )}
+
             {loading ? (
                 <p role="status">Loading comments...</p>
             ) : (
                 <>
-                    <CommentForm onSubmit={addComment} />
+                    {isAuthenticated && <CommentForm onSubmit={addComment} />}
                     {error && <p role="alert">{error}</p>}
                     {!error && comments.length === 0 && (
                         <p>No comments yet. Be the first to comment!</p>
